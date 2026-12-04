@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang=”es”>
+<head>
+ <meta charset=”UTF-8” />
+ <meta name=”viewport” content=”width=device-width, initial-scale=1.0” />
+ <title>Taraxacum officinale — Guía Botánica y Recetario Formulado</title>
+ <style>
+   :root {
+     --bg-cream: #faf7f0;
+     --bg-card: #ffffff;
+     --bg-sand: #f1eadc;
+     --text-main: #22291e;
+     --text-muted: #586352;
+     --green-deep: #2c4a26;
+     --green-mid: #4ª723e;
+     --gold: #d99b16;
+     --gold-light: #f6e3a8;
+     --border: #dfd6c3;
+     --shadow: 0 8px 24px rgba(34, 41, 30, 0.07);
+   }
+ 
+• {
+     Box-sizing: border-box;
+     Margin: 0;
+     Padding: 0;
+   }
+ 
+   Body {
+     Font-family: ‘Segoe UI’, system-ui, -apple-system, sans-serif;
+     Background-color: var(--bg-cream);
+     Color: var(--text-main);
+     Line-height: 1.65;
+   }
+ 
+   /* Header & Navigation */
+   Header {
+     Background: linear-gradient(135deg, var(--green-deep) 0%, #1d3319 100%);
+     Color: #fff;
+     Padding: 3rem 1.5rem 2.25rem;
+     Text-align: center;
+     Border-bottom: 4px solid var(--gold);
+   }
+ 
+   .scientific-badge {
+     Display: inline-block;
+     Background: rgba(217, 155, 22, 0.2);
+     Border: 1px solid var(--gold);
+     Color: var(--gold-light);
+     Font-size: 0.85rem;
+     Letter-spacing: 0.08em;
+     Text-transform: uppercase;
+     Padding: 0.25rem 0.85rem;
+     Border-radius: 999px;
+     Margin-bottom: 0.75rem;
+   }
+ 
+   Header h1 {
+     Font-family: Georgia, ‘Times New Roman’, serif;
+     Font-size: clamp(2rem, 4vw, 3rem);
+     Font-weight: 700;
+     Margin-bottom: 0.5rem;
+   }
+ 
+   Header p {
+     Max-width: 680px;
+     Margin: 0 auto 1.75rem;
+     Color: #dbe4d8;
+     Font-size: 1.05rem;
+   }
+ 
+   .nav-tabs {
+     Display: inline-flex;
+     Background: rgba(255, 255, 255, 0.1);
+     Padding: 0.35rem;
+     Border-radius: 999px;
+     Gap: 0.35rem;
+     Flex-wrap: wrap;
+     Justify-content: center;
+   }
+ 
+   .nav-btn {
+     Background: transparent;
+     Border: none;
+     Color: #fff;
+     Padding: 0.65rem 1.4rem;
+     Border-radius: 999px;
+     Font-weight: 600;
+     Font-size: 0.95rem;
+     Cursor: pointer;
+     Transition: all 0.2s ease;
+   }
+ 
+   .nav-btn:hover {
+     Background: rgba(255, 255, 255, 0.12);
+   }
+ 
+   .nav-btn.active {
+     Background: var(--gold);
+     Color: #1b2217;
+   }
+ 
+   /* Container */
+   Main {
+     Max-width: 1120px;
+     Margin: 0 auto;
+     Padding: 2.5rem 1.25rem 4rem;
+   }
+ 
+   .section-panel {
+     Display: none;
+     Animation: fadeIn 0.3s ease;
+   }
+ 
+   .section-panel.active {
+     Display: block;
+   }
+ 
+   @keyframes fadeIn {
+     From { opacity: 0; transform: translateY(6px); }
+     To { opacity: 1; transform: translateY(0); }
+   }
+ 
+   H2.section-title {
+     Font-family: Georgia, serif;
+     Font-size: 1.85rem;
+     Color: var(--green-deep);
+     Margin-bottom: 0.5rem;
+   }
+ 
+   .section-subtitle {
+     Color: var(--text-muted);
+     Margin-bottom: 2rem;
+     Max-width: 760px;
+   }
+ 
+   /* Grid Cards for Characteristics */
+   .grid-cards {
+     Display: grid;
+     Grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+     Gap: 1.25rem;
+     Margin-bottom: 2.5rem;
+   }
+ 
+   .card {
+     Background: var(--bg-card);
+     Border: 1px solid var(--border);
+     Border-radius: 14px;
+     Padding: 1.5rem;
+     Box-shadow: var(--shadow);
+   }
+ 
+   .card-tag {
+     Display: inline-block;
+     Font-size: 0.75rem;
+     Font-weight: 700;
+     Text-transform: uppercase;
+     Letter-spacing: 0.06em;
+     Color: var(--green-mid);
+     Background: var(--bg-sand);
+     Padding: 0.2rem 0.65rem;
+     Border-radius: 6px;
+     Margin-bottom: 0.65rem;
+   }
+ 
+   .card h3 {
+     Font-size: 1.2rem;
+     Color: var(--green-deep);
+     Margin-bottom: 0.5rem;
+   }
+ 
+   .card ul {
+     Padding-left: 1.2rem;
+     Color: var(--text-main);
+   }
+ 
+   .card li {
+     Margin-bottom: 0.4rem;
+   }
+ 
+   /* Table */
+   .table-wrapper {
+     Overflow-x: auto;
+     Background: var(--bg-card);
+     Border: 1px solid var(--border);
+     Border-radius: 14px;
+     Box-shadow: var(--shadow);
+     Margin-bottom: 2rem;
+   }
+ 
+   Table {
+     Width: 100%;
+     Border-collapse: collapse;
+     Text-align: left;
+   }
+ 
+   Th {
+     Background: var(--green-deep);
+     Color: #fff;
+     Padding: 0.9rem 1.1rem;
+     Font-size: 0.9rem;
+     Letter-spacing: 0.03em;
+   }
+ 
+   Td {
+     Padding: 0.85rem 1.1rem;
+     Border-bottom: 1px solid var(--border);
+     Font-size: 0.95rem;
+   }
+ 
+   Tr:last-child td {
+     Border-bottom: none;
+   }
+ 
+   Tr:nth-child(even) td {
+     Background: #fcfaf5;
+   }
+ 
+   /* Recipe Controls */
+   .controls-bar {
+     Display: flex;
+     Flex-wrap: wrap;
+     Justify-content: space-between;
+     Align-items: center;
+     Gap: 1rem;
+     Background: var(--bg-sand);
+     Border: 1px solid var(--border);
+     Padding: 1rem 1.25rem;
+     Border-radius: 12px;
+     Margin-bottom: 1.75rem;
+   }
+ 
+   .control-group {
+     Display: flex;
+     Align-items: center;
+     Gap: 0.5rem;
+     Flex-wrap: wrap;
+   }
+ 
+   .control-label {
+     Font-weight: 700;
+     Font-size: 0.9rem;
+     Color: var(--green-deep);
+     Margin-right: 0.25rem;
+   }
+ 
+   .pill-btn {
+     Background: #fff;
+     Border: 1px solid var(--border);
+     Color: var(--text-main);
+     Padding: 0.4rem 0.85rem;
+     Border-radius: 8px;
+     Font-size: 0.88rem;
+     Font-weight: 600;
+     Cursor: pointer;
+     Transition: all 0.15s ease;
+   }
+ 
+   .pill-btn:hover {
+     Border-color: var(--green-mid);
+   }
+ 
+   .pill-btn.active {
+     Background: var(--green-deep);
+     Color: #fff;
+     Border-color: var(--green-deep);
+   }
+ 
+   /* Recipe Cards */
+   .recipes-grid {
+     Display: grid;
+     Grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+     Gap: 1.5rem;
+   }
+ 
+   .recipe-card {
+     Background: var(--bg-card);
+     Border: 1px solid var(--border);
+     Border-radius: 16px;
+     Overflow: hidden;
+     Box-shadow: var(--shadow);
+     Display: flex;
+     Flex-direction: column;
+   }
+ 
+   .recipe-header {
+     Background: var(--bg-sand);
+     Padding: 1.25rem 1.5rem;
+     Border-bottom: 1px solid var(--border);
+   }
+ 
+   .recipe-meta {
+     Display: flex;
+     Justify-content: space-between;
+     Align-items: center;
+     Font-size: 0.8rem;
+     Font-weight: 700;
+     Color: var(--green-mid);
+     Text-transform: uppercase;
+     Margin-bottom: 0.35rem;
+   }
+ 
+   .recipe-header h3 {
+     Font-family: Georgia, serif;
+     Font-size: 1.35rem;
+     Color: var(--green-deep);
+   }
+ 
+   .recipe-body {
+     Padding: 1.5rem;
+     Flex: 1;
+     Display: flex;
+     Flex-direction: column;
+     Gap: 1.15rem;
+   }
+ 
+   .formula-box {
+     Background: #fbf9f3;
+     Border: 1px dashed #cbbd9e;
+     Border-radius: 10px;
+     Padding: 1rem;
+   }
+ 
+   .formula-box h4 {
+     Font-size: 0.85rem;
+     Text-transform: uppercase;
+     Letter-spacing: 0.05em;
+     Color: var(--green-deep);
+     Margin-bottom: 0.6rem;
+   }
+ 
+   .ingredient-list {
+     List-style: none;
+   }
+ 
+   .ingredient-list li {
+     Display: flex;
+     Justify-content: space-between;
+     Padding: 0.35rem 0;
+     Border-bottom: 1px solid #efe9da;
+     Font-size: 0.94rem;
+   }
+ 
+   .ingredient-list li:last-child {
+     Border-bottom: none;
+   }
+ 
+   .qty {
+     Font-weight: 700;
+     Color: var(--green-deep);
+     Font-variant-numeric: tabular-nums;
+   }
+ 
+   .steps-list {
+     Padding-left: 1.2rem;
+     Font-size: 0.94rem;
+   }
+ 
+   .steps-list li {
+     Margin-bottom: 0.45rem;
+   }
+ 
+   .recipe-footer {
+     Padding: 0.9rem 1.5rem;
+     Background: #fcfaf5;
+     Border-top: 1px solid var(--border);
+     Display: flex;
+     Justify-content: space-between;
+     Align-items: center;
+     Font-size: 0.85rem;
+     Color: var(--text-muted);
+   }
+ 
+   .copy-btn {
+     Background: var(--gold);
+     Color: #1f241c;
+     Border: none;
+     Padding: 0.45rem 0.9rem;
+     Border-radius: 8px;
+     Font-weight: 700;
+     Font-size: 0.82rem;
+     Cursor: pointer;
+   }
+ 
+   .copy-btn:hover {
+     Filter: brightness(0.95);
+   }
+ 
+   .notice-box {
+     Background: #fff8e6;
+     Border-left: 4px solid var(--gold);
+     Padding: 1rem 1.25rem;
+     Border-radius: 8px;
+     Font-size: 0.92rem;
+     Margin-top: 2rem;
+   }
+ 
+   Footer {
+     Text-align: center;
+     Padding: 2rem 1rem;
+     Color: var(--text-muted);
+     Font-size: 0.88rem;
+     Border-top: 1px solid var(--border);
+   }
+ </style>
+</head>
+<body>
+ 
+ <header>
+   <span class=”scientific-badge”>Asteraceae · Taraxacum officinale</span>
+   <h1>El Diente de León</h1>
+   <p>Monografía botánica, composición fitoquímica y recetario técnico con fórmulas exactas en gramos y mililitros.</p>
+   <nav class=”nav-tabs” aria-label=”Secciones principales”>
+     <button class=”nav-btn active” data-target=”caracteristicas”>1. Características Botánicas y Propiedades</button>
+     <button class=”nav-btn” data-target=”recetario”>2. Recetario y Fórmulas Exactas</button>
+   </nav>
+ </header>
+ 
+ <main>
+   <!—SECCIÓN 1: CARACTERÍSTICAS à
+   <section id=”caracteristicas” class=”section-panel active”>
+     <h2 class=”section-title”>Características Morfológicas y Fitoquímicas</h2>
+     <p class=”section-subtitle”>
+       Planta herbácea perenne de la familia de las asteráceas, aprovechable íntegramente desde la raíz pivotante hasta la inflorescencia.
+     </p>
+ 
+     <div class=”grid-cards”>
+       <article class=”card”>
+         <span class=”card-tag”>Morfología</span>
+         <h3>Estructura Vegetal</h3>
+         <ul>
+           <li><strong>Hojas:</strong> Basales en roseta, profundamente dentadas (de ahí su nombre <em>dens leonis</em>), glabras y de sabor amargo.</li>
+           <li><strong>Tallo (escapo):</strong> Cilíndrico, hueco, sin hojas y con látex blanco lechoso en su interior.</li>
+           <li><strong>Flor:</strong> Capítulo solitario de lígulas amarillo intenso que se cierra al anochecer y madura en un vilano esférico de aquenios.</li>
+           <li><strong>Raíz:</strong> Pivotante, carnosa, pardo oscura por fuera y blanca por dentro, capaz de alcanzar hasta 40 cm.</li>
+         </ul>
+       </article>
+ 
+       <article class=”card”>
+         <span class=”card-tag”>Composición Nutricional</span>
+         <h3>Aporte por 100 g de Hoja Fresca</h3>
+         <ul>
+           <li><strong>Vitamina K1:</strong> ~778 µg (esencial para la coagulación y salud ósea).</li>
+           <li><strong>Vitamina A (betacarotenos):</strong> ~508 µg EAR.</li>
+           <li><strong>Minerales:</strong> Alta concentración de potasio (~397 mg), calcio (187 mg) y hierro (3.1 mg).</li>
+           <li><strong>Fibra y carbohidratos:</strong> La raíz almacena hasta un 25–40 % de <strong>inulina</strong> en otoño (prebiótico natural).</li>
+         </ul>
+       </article>
+ 
+       <article class=”card”>
+         <span class=”card-tag”>Fitoterapia</span>
+         <h3>Principios Activos y Acción</h3>
+         <ul>
+           <li><strong>Lactonas sesquiterpénicas (taraxacina):</strong> Responsables del sabor amargo; estimulan las secreciones gástricas y biliares (acción colerética y colagoga).</li>
+           <li><strong>Triterpenos y flavonoides:</strong> Apigenina y luteolina con actividad antioxidante y hepatoprotectora.</li>
+           <li><strong>Sales de potasio:</strong> Promueven una diuresis equilibrada sin provocar pérdida neta de potasio.</li>
+         </ul>
+       </article>
+     </div>
+ 
+     <h3 style=”font-family: Georgia, serif; color: var(--green-deep); margin-bottom: 0.75rem;”>
+       Calendario de Recolección y Uso por Órgano Vegetal
+     </h3>
+     <div class=”table-wrapper”>
+       <table>
+         <thead>
+           <tr>
+             <th>Parte de la Planta</th>
+             <th>Época Óptima</th>
+             <th>Compuesto Dominante</th>
+             <th>Aplicación Culinaria / Galénica</th>
+           </tr>
+         </thead>
+         <tbody>
+           <tr>
+             <td><strong>Hojas tiernas</strong></td>
+             <td>Primavera temprana (antes de la floración)</td>
+             <td>Vitaminas A, C, K, potasio y taraxacina suave</td>
+             <td>Ensaladas frescas, salteados, jugos verdes e infusiones depurativas.</td>
+           </tr>
+           <tr>
+             <td><strong>Capítulos florales</strong></td>
+             <td>Primavera y verano (mediodía soleado)</td>
+             <td>Carotenoides, polifenoles y néctar</td>
+             <td>Miel vegetal (jarabe), vinos florales, buñuelos y aceite macerado.</td>
+           </tr>
+           <tr>
+             <td><strong>Raíz pivotante</strong></td>
+             <td>Otoño tardío e invierno</td>
+             <td>Inulina (hasta 40 %), taraxasterol y principios amargos</td>
+             <td>Decocción hepática, sustituto de café tostado y tintura madre 1:5.</td>
+           </tr>
+         </tbody>
+       </table>
+     </div>
+   </section>
+ 
+   <!—SECCIÓN 2: RECETARIO FORMULADO à
+   <section id=”recetario” class=”section-panel”>
+     <h2 class=”section-title”>Recetario con Fórmulas y Cantidades Exactas</h2>
+     <p class=”section-subtitle”>
+       Todas las formulaciones están estandarizadas en peso (gramos) y volumen (mililitros) para garantizar reproducibilidad y dosificación precisa.
+     </p>
+ 
+     <div class=”controls-bar”>
+       <div class=”control-group” id=”filter-group”>
+         <span class=”control-label”>Filtrar por parte:</span>
+         <button class=”pill-btn active” data-filter=”all”>Todas</button>
+         <button class=”pill-btn” data-filter=”raiz”>Raíz</button>
+         <button class=”pill-btn” data-filter=”flor”>Flores</button>
+         <button class=”pill-btn” data-filter=”hoja”>Hojas</button>
+       </div>
+ 
+       <div class=”control-group” id=”scale-group”>
+         <span class=”control-label”>Escalar fórmula:</span>
+         <button class=”pill-btn” data-scale=”0.5”>0.5x</button>
+         <button class=”pill-btn active” data-scale=”1”>1x (Base)</button>
+         <button class=”pill-btn” data-scale=”2”>2x</button>
+         <button class=”pill-btn” data-scale=”4”>4x</button>
+       </div>
+     </div>
+ 
+     <div class=”recipes-grid” id=”recipes-container”>
+       <!—Receta 1 à
+       <article class=”recipe-card” data-part=”raiz”>
+         <div class=”recipe-header”>
+           <div class=”recipe-meta”>
+             <span>Parte: Raíz Tostada</span>
+             <span>Rendimiento base: 500 ml</span>
+           </div>
+           <h3>Decocción Tostada Tipo Café Hepático</h3>
+         </div>
+         <div class=”recipe-body”>
+           <div class=”formula-box”>
+             <h4>Fórmula Exacta</h4>
+             <ul class=”ingredient-list”>
+               <li><span>Raíz de diente de león seca y troceada</span> <span class=”qty” data-base=”24” data-unit=”g”>24 g</span></li>
+               <li><span>Agua purificada (proporción 1:25)</span> <span class=”qty” data-base=”600” data-unit=”ml”>600 ml</span></li>
+               <li><span>Canela en rama (Cinnamomum verum)</span> <span class=”qty” data-base=”2.5” data-unit=”g”>2.5 g</span></li>
+               <li><span>Semillas de cardamomo machacadas</span> <span class=”qty” data-base=”1.5” data-unit=”g”>1.5 g</span></li>
+             </ul>
+           </div>
+           <div>
+             <strong>Procedimiento técnico:</strong>
+             <ol class=”steps-list”>
+               <li>Tostar la raíz seca en sartén de hierro a fuego medio-bajo durante 8–10 minutos hasta obtener un color marrón chocolate y aroma acaramelado sin quemar.</li>
+               <li>Incorporar los <span class=”inline-qty” data-base=”600” data-unit=”ml”>600 ml</span> de agua fría, la canela y el cardamomo.</li>
+               <li>Llevar a ebullición suave tapado durante 15 minutos (reducción aproximada del 16 %).</li>
+               <li>Reposar 5 minutos fuera del fuego y filtrar con malla fina.</li>
+             </ol>
+           </div>
+         </div>
+         <div class=”recipe-footer”>
+           <span>Dosis: 150–250 ml postprandial</span>
+           <button class=”copy-btn” onclick=”copyRecipe(this)”>Copiar fórmula</button>
+         </div>
+       </article>
+ 
+       <!—Receta 2 à
+       <article class=”recipe-card” data-part=”flor”>
+         <div class=”recipe-header”>
+           <div class=”recipe-meta”>
+             <span>Parte: Pétalos Florales</span>
+             <span>Rendimiento base: ~420 g</span>
+           </div>
+           <h3>Miel Vegetal (Sirope Dorado de Flores)</h3>
+         </div>
+         <div class=”recipe-body”>
+           <div class=”formula-box”>
+             <h4>Fórmula Exacta (Concentración ~65 °Brix)</h4>
+             <ul class=”ingredient-list”>
+               <li><span>Lígulas (pétalos amarillos) limpias sin cáliz verde</span> <span class=”qty” data-base=”120” data-unit=”g”>120 g</span></li>
+               <li><span>Agua filtrada</span> <span class=”qty” data-base=”500” data-unit=”ml”>500 ml</span></li>
+               <li><span>Azúcar de caña sin refinar</span> <span class=”qty” data-base=”350” data-unit=”g”>350 g</span></li>
+               <li><span>Zumo de limón recién exprimido (ácido cítrico natural)</span> <span class=”qty” data-base=”25” data-unit=”ml”>25 ml</span></li>
+             </ul>
+           </div>
+           <div>
+             <strong>Procedimiento técnico:</strong>
+             <ol class=”steps-list”>
+               <li>Separar cuidadosamente los pétalos amarillos del receptáculo verde para evitar amargor excesivo.</li>
+               <li>Hervir suavemente los pétalos en los <span class=”inline-qty” data-base=”500” data-unit=”ml”>500 ml</span> de agua con <span class=”inline-qty” data-base=”15” data-unit=”ml”>15 ml</span> del zumo de limón durante 20 minutos.</li>
+               <li>Dejar macerar 12 horas en frío, colar y prensar bien los pétalos para recuperar todo el extracto.</li>
+               <li>Añadir los <span class=”inline-qty” data-base=”350” data-unit=”g”>350 g</span> de azúcar y los <span class=”inline-qty” data-base=”10” data-unit=”ml”>10 ml</span> restantes de limón; reducir a fuego lento (35–45 min) hasta alcanzar textura de miel fluida (103–104 °C).</li>
+             </ol>
+           </div>
+         </div>
+         <div class=”recipe-footer”>
+           <span>Conservación: 6 meses en frasco estéril</span>
+           <button class=”copy-btn” onclick=”copyRecipe(this)”>Copiar fórmula</button>
+         </div>
+       </article>
+ 
+       <!—Receta 3 à
+       <article class=”recipe-card” data-part=”raiz”>
+         <div class=”recipe-header”>
+           <div class=”recipe-meta”>
+             <span>Parte: Raíz y Hoja Seca</span>
+             <span>Rendimiento base: 250 ml</span>
+           </div>
+           <h3>Tintura Madre Hidroalcohólica (Ratio 1:5)</h3>
+         </div>
+         <div class=”recipe-body”>
+           <div class=”formula-box”>
+             <h4>Fórmula Exacta (Grado alcohólico 45 % vol.)</h4>
+             <ul class=”ingredient-list”>
+               <li><span>Raíz seca molida gruesa (70 %)</span> <span class=”qty” data-base=”35” data-unit=”g”>35 g</span></li>
+               <li><span>Hoja seca triturada (30 %)</span> <span class=”qty” data-base=”15” data-unit=”g”>15 g</span></li>
+               <li><span>Alcohol etílico potable de 96°</span> <span class=”qty” data-base=”117” data-unit=”ml”>117 ml</span></li>
+               <li><span>Agua destilada</span> <span class=”qty” data-base=”133” data-unit=”ml”>133 ml</span></li>
+             </ul>
+           </div>
+           <div>
+             <strong>Procedimiento técnico:</strong>
+             <ol class=”steps-list”>
+               <li>Mezclar el alcohol de 96° con el agua destilada para obtener <span class=”inline-qty” data-base=”2
